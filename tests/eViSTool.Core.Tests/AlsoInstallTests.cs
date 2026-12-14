@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using eViSTool.Core.Localization;
 using eViSTool.Core.ModDb;
 using eViSTool.Core.Mods;
 using eViSTool.Core.Profiles;
@@ -137,6 +138,22 @@ public sealed class AlsoInstallTests : IDisposable
         var server = new GameProfile { Id = "srv", Name = "srv", Kind = ProfileKind.Server, DataDir = serverData };
         var onServer = await AlsoInstall.EvaluateFilesAsync(ModTarget.For(server)!, files);
         Assert.Equal(["carryon", "extra"], onServer.ToInstall.Select(f => f.Info.ModId));
+    }
+
+    // GitHub, issue 12: после импорта модпака окно перечисляло все моды пака и вырастало выше экрана
+    [Fact]
+    public void ManyMods_AreListedShort()
+    {
+        var names = Enumerable.Range(1, 120).Select(i => "mod" + i).ToList();
+        Assert.Equal("mod1, mod2, mod3, mod4, mod5 " + Loc.T("multi.andMore", 115), AlsoInstall.ShortList(names));
+        Assert.Equal("mod1, mod2", AlsoInstall.ShortList(["mod1", "mod2"]));
+
+        var target = ModTarget.For(Client("c", "1.0.0"))!;
+        var files = Enumerable.Range(1, 120).Select(i => ("p", new ModInfo { ModId = "m" + i, Name = "Mod " + i, Version = "1.0.0" })).ToList();
+        var text = new AlsoInstallFiles(target, null, files, 0, null).Describe();
+        Assert.Contains("Mod 5 1.0.0", text);
+        Assert.DoesNotContain("Mod 6 1.0.0", text);
+        Assert.Contains(Loc.T("multi.andMore", 115), text);
     }
 
     [Fact]

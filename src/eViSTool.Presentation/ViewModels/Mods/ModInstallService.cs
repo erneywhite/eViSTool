@@ -327,7 +327,7 @@ internal sealed class ModInstallService(MainViewModel main, ModUpdater updater, 
         var options = await Task.WhenAll(others.Select(x => AlsoInstall.EvaluateFilesAsync(x.Target!, files, cts.Token)));
         setStatus("");
 
-        var names = string.Join(", ", files.Select(f => f.Item2.Name));
+        var names = AlsoInstall.ShortList([.. files.Select(f => f.Item2.Name)]);
         var chosen = AlsoInstallPicker.Choose(main, active, Loc.T("also.hintFiles", names),
             Loc.T("also.thisProfile") + " · " + AlsoInstall.GameText(gameVersion()),
             [.. options.Select((o, i) => new AlsoChoice(others[i].Profile, o, o.Describe(), o.CanInstall,

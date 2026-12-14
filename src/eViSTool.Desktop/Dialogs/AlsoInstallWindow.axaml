@@ -12,8 +12,10 @@
         <TextBlock Classes="dialogTitle" Text="{local:Tr also.title}" />
         <TextBlock Text="{Binding Hint}" FontSize="12" Foreground="{DynamicResource Forest.Muted}" TextWrapping="Wrap" Margin="0,4,0,0" />
 
-        <!-- профили: текущий отмечен всегда; недоступные — с причиной, без галочки -->
-        <ItemsControl ItemsSource="{Binding Rows}" Margin="0,14,0,0">
+        <!-- профили: текущий отмечен всегда; недоступные — с причиной, без галочки. Профилей бывает много —
+             список прокручивается, чтобы окно не вырастало выше экрана и кнопки оставались видны (issue 12) -->
+        <ScrollViewer MaxHeight="420" Margin="0,14,0,0" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding Rows}">
             <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="vm:AlsoInstallRowViewModel">
                     <!-- 12,12,12,10 вместо 12,8: у CheckBox в Avalonia нет отступа сверху, галочка прижата к верху -->
@@ -31,6 +33,7 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+        </ScrollViewer>
 
         <CheckBox IsChecked="{Binding Remember}" Margin="0,8,0,0" AutomationProperties.AutomationId="AlsoRemember">
             <TextBlock Text="{Binding RememberText}" TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource Forest.Text}" />

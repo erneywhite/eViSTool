@@ -42,4 +42,21 @@ internal static class AlsoInstallSnapshot
         AppWindows.Current.AskAlsoInstall(Loc.T("also.hintFiles", "Primitive Survival, Carry On, Expanded Foods, Wildcraft Tree, Rivers"),
             Sample.Text("Основной", "Main"), Loc.T("profile.kindClient"), Loc.T("also.thisProfile") + " · " + Loc.T("also.game", "1.21.3"), others);
     }
+
+    /// <summary>Импорт модпака на 150 модов при восьми профилях (issue 12): списки сокращены, профили прокручиваются, кнопки видны.</summary>
+    [SnapshotDialog("alsoinstall.pack")]
+    private static void OpenPack(MainViewModel main)
+    {
+        var game = Loc.T("also.game", "1.22.7");
+        var mods = Enumerable.Range(1, 150).Select(i => $"Mod {i}").ToList();
+        var files = Core.Mods.AlsoInstall.ShortList([.. mods.Select(m => m + " 1.0.0")]);
+        AlsoChoice[] others =
+        [
+            .. Enumerable.Range(1, 8).Select(i => new AlsoChoice(
+                Profile(Sample.Text($"Профиль {i}", $"Profile {i}"), i % 3 == 0 ? ProfileKind.Server : ProfileKind.Client), "p" + i,
+                Loc.T("also.files", game, files) + " " + Loc.T("also.filesSome", 12), CanInstall: true, AlreadyThere: false, Linked: false)),
+        ];
+        AppWindows.Current.AskAlsoInstall(Loc.T("also.hintFiles", Core.Mods.AlsoInstall.ShortList(mods)),
+            Sample.Text("Основной", "Main"), Loc.T("profile.kindClient"), Loc.T("also.thisProfile") + " · " + game, others);
+    }
 }

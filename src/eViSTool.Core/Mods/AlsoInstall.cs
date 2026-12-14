@@ -52,6 +52,17 @@ public static class AlsoInstall
     /// <summary>«игра 1.22.7» или «версия игры неизвестна».</summary>
     public static string GameText(ModVersion? game) => game is not null ? Loc.T("also.game", game) : Loc.T("also.gameUnknown");
 
+    /// <summary>Сколько модов называть по имени в тексте окна; остальные — «…и ещё N».</summary>
+    public const int ListedNames = 5;
+
+    /// <summary>
+    /// Моды через запятую, но не больше <see cref="ListedNames"/>. GitHub, issue 12: при импорте модпака окно перечисляло
+    /// все его моды в подсказке и у каждого профиля, вырастало выше экрана, и кнопки уходили за край.
+    /// </summary>
+    public static string ShortList(IReadOnlyList<string> names) =>
+        names.Count <= ListedNames ? string.Join(", ", names)
+            : string.Join(", ", names.Take(ListedNames)) + " " + Loc.T("multi.andMore", names.Count - ListedNames);
+
     /// <summary>Стоит ли вообще спрашивать про другие профили для мода с такой стороной.</summary>
     public static bool WorthOffering(ModSide side) => side != ModSide.Server;
 
@@ -122,6 +133,6 @@ public sealed record AlsoInstallFiles(ModTarget Target, ModVersion? Game, IReadO
 
     public string Describe() => Error is not null ? Loc.T("also.unavailable", Error)
         : ToInstall.Count == 0 ? Loc.T("also.allThere", AlsoInstall.GameText(Game))
-        : Loc.T("also.files", AlsoInstall.GameText(Game), string.Join(", ", ToInstall.Select(f => $"{f.Info.Name} {f.Info.Version}")))
+        : Loc.T("also.files", AlsoInstall.GameText(Game), AlsoInstall.ShortList([.. ToInstall.Select(f => $"{f.Info.Name} {f.Info.Version}")]))
           + (AlreadyThere > 0 ? " " + Loc.T("also.filesSome", AlreadyThere) : "");
 }

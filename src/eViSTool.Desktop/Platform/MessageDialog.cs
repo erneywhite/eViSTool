@@ -51,7 +51,14 @@ internal sealed class MessageDialog : Window
                             Child = new TextBlock { Text = GlyphText(glyph), FontWeight = FontWeight.Bold, FontSize = 16, Foreground = Token("Forest.AccentInk"),
                                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
                         },
-                        new SelectableTextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontSize = 13 },
+                        // длинный текст (списки модов) прокручивается: окно растёт по содержимому, и без предела
+                        // кнопки ушли бы за нижний край экрана (так было с окном «Установить также», issue 12)
+                        new ScrollViewer
+                        {
+                            MaxHeight = 440, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled,
+                            VerticalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto,
+                            Content = new SelectableTextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontSize = 13 },
+                        },
                     },
                 },
                 row,
