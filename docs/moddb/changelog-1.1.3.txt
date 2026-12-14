@@ -1,0 +1,21 @@
+eViSTool 1.1.3: the install window fits on the screen again.
+
+Fixed
+- After importing a big modpack, the window that offers to install the mods into your other profiles too could grow taller than the screen, and its buttons ended up below the bottom edge. It listed every mod of the pack in the hint and again under each profile. Now it names the first five mods and says how many more there are, and the list of profiles scrolls. Long questions and messages in other windows scroll too.
+
+Updated
+- Avalonia (the window toolkit) 12.2 and other libraries.
+
+Update from About.
+
+---
+
+eViSTool 1.1.3: окно установки снова помещается на экран.
+
+Исправлено
+- После импорта большого модпака окно, где предлагается поставить моды и в другие профили, могло вырасти выше экрана, и его кнопки уходили за нижний край. Оно перечисляло все моды пака в подсказке и ещё раз у каждого профиля. Теперь называются первые пять модов и сколько их ещё, а список профилей прокручивается. Длинные вопросы и сообщения в других окнах тоже прокручиваются.
+
+Обновлено
+- Avalonia (библиотека окна) 12.2 и другие библиотеки.
+
+Обнови из «О программе».
