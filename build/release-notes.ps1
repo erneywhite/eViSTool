@@ -25,7 +25,12 @@ function Format-Part([string]$part, [bool]$english) {
             if ($english) { "**$line**" }
             else { $s = $line -replace '^eViSTool \S+: ', ''; $s.Substring(0, 1).ToUpper() + $s.Substring(1) }
         }
-        elseif ($headings -contains $line.Trim()) { "**$($line.Trim())**" }
+        # заголовок раздела — строка, за которой сразу идут пункты («Fixed», «Server», «Исправлено»…): список слов
+        # не поспевал за описаниями, и разделы в окне обновления сливались в один без заголовков
+        elseif ($headings -contains $line.Trim() -or
+                ($line.Trim().Length -gt 0 -and -not $line.StartsWith('- ') -and $i + 1 -lt $lines.Count -and $lines[$i + 1].StartsWith('- '))) {
+            "**$($line.Trim())**"
+        }
         else { $line }
     }
     $out -join "`n"
