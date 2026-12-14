@@ -27,8 +27,9 @@ public sealed class AutomationNameTests
         window.Show();
         Dispatcher.UIThread.RunJobs();
 
-        // если Avalonia научится собирать имя из текста содержимого, проверку разметки ниже можно убрать
-        Assert.Equal(typeof(StackPanel).FullName, ControlAutomationPeer.CreatePeerForElement(bare).GetName());
+        // с Avalonia 12.2 имя собирается из текста содержимого (до неё было имя типа — «Avalonia.Controls.StackPanel»).
+        // Проверку разметки ниже оставляем: явное имя страхует кнопки, где текста в TextBlock нет (только значок)
+        Assert.Equal("Обновить", ControlAutomationPeer.CreatePeerForElement(bare).GetName());
         Assert.Equal("Обновить", ControlAutomationPeer.CreatePeerForElement(named).GetName());
         window.Close();
     }
